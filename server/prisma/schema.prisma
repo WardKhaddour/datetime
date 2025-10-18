@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PUBLISHER
+  SUBSCRIBER
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PENDING
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String?
+  role          Role      @default(SUBSCRIBER)
+  avatar        String?
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  magazines     Magazine[]     @relation("PublisherMagazines")
+  comments      Comment[]
+  subscriptions Subscription[]
+
+  @@map("users")
+}
+
+model Magazine {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  description String?
+  coverImage  String?
+  publisherId String
+  publisher   User      @relation("PublisherMagazines", fields: [publisherId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  comments    Comment[]
+
+  @@map("magazines")
+}
+
+model Comment {
+  id         String    @id @default(cuid())
+  content    String
+  authorId   String
+  magazineId String
+  author     User      @relation(fields: [authorId], references: [id])
+  magazine   Magazine  @relation(fields: [magazineId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+
+  @@map("comments")
+}
+
+model Subscription {
+  id          String             @id @default(cuid())
+  userId      String
+  status      SubscriptionStatus @default(PENDING)
+  startedAt   DateTime           @default(now())
+  endsAt      DateTime?
+  cancelledAt DateTime?
+  user        User               @relation(fields: [userId], references: [id])
+
+  @@map("subscriptions")
+}
