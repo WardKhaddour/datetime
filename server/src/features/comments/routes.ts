@@ -13,7 +13,6 @@ const commentRoutes: FastifyPluginCallback = async fastify => {
 
   fastify.get<{ Params: { magazineId: string } }>(
     '/magazines/:magazineId/comments',
-    { preHandler: authenticate },
     listCommentsHandler,
   )
 

@@ -1,0 +1,1 @@
+{"version":3,"file":"delete-comment.controller.d.ts","sourceRoot":"","sources":["../../../../src/features/comments/controllers/delete-comment.controller.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,YAAY,EAAE,MAAM,SAAS,CAAA;AACtC,OAAO,EAAE,WAAW,EAAE,MAAM,UAAU,CAAA;AAEtC,wBAAsB,oBAAoB,CACxC,GAAG,EAAE,WAAW,EAChB,KAAK,EAAE,YAAY,sBAiBpB"}

@@ -13,8 +13,9 @@ export interface AuthUser {
   role: Role
 }
 
-export interface AuthRequest<T extends RouteGenericInterface>
-  extends FastifyRequest<T> {
+export interface AuthRequest<
+  T extends RouteGenericInterface = RouteGenericInterface,
+> extends FastifyRequest<T> {
   user?: AuthUser
 }
 

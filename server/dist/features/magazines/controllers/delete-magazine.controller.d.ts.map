@@ -1,0 +1,1 @@
+{"version":3,"file":"delete-magazine.controller.d.ts","sourceRoot":"","sources":["../../../../src/features/magazines/controllers/delete-magazine.controller.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,cAAc,EAAE,MAAM,SAAS,CAAA;AAGtD,wBAAsB,qBAAqB,CACzC,GAAG,EAAE,cAAc,CAAC;IAAE,MAAM,EAAE;QAAE,EAAE,EAAE,MAAM,CAAA;KAAE,CAAA;CAAE,CAAC,EAC/C,KAAK,EAAE,YAAY,iBAapB"}

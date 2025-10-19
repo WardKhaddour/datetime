@@ -6,8 +6,6 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
     "prisma:generate": "prisma generate --no-engine",
     "prisma:migrate": "prisma migrate dev"
   },
@@ -16,7 +14,7 @@
   "license": "ISC",
   "packageManager": "pnpm@10.13.1",
   "dependencies": {
-    "@fastify/cors": "7.0.0",
+    "@fastify/cors": "11.1.0",
     "@fastify/env": "^5.0.3",
     "@fastify/jwt": "^10.0.0",
     "@fastify/multipart": "^9.2.1",

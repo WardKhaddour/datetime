@@ -10,6 +10,6 @@ export async function findMagazineById(id: string) {
 export async function findMagazineBySlug(slug: string) {
   return prisma.magazine.findUnique({
     where: { slug },
-    include: { publisher: true },
+    include: { publisher: true, comments: true },
   })
 }

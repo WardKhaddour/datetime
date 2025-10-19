@@ -1,3 +1,4 @@
+import fastifyCors from '@fastify/cors'
 import fastifyEnv from '@fastify/env'
 import multipart from '@fastify/multipart'
 import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'
@@ -33,6 +34,12 @@ const start = async () => {
     },
   })
 
+  await fastify.register(fastifyCors, {
+    origin: true,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
   await fastify.register(multipart)
   await ensureUploadDir()
 
